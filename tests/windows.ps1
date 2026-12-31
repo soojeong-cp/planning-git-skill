@@ -15,7 +15,7 @@ function Commit($dir, $msg) {
   git -C $dir add -A 2>$null
   git -C $dir -c user.name=test -c user.email=test@example.com commit -q -m $msg
 }
-function Last-Log { (Get-Content -LiteralPath $Log -Encoding UTF8 | Where-Object { $_ -notmatch 'NOTICE' })[-1] }
+function Last-Log { @(Get-Content -LiteralPath $Log -Encoding UTF8 | Where-Object { $_ -notmatch 'NOTICE' })[-1] }
 function Run-Pull { powershell -NoProfile -ExecutionPolicy Bypass -File $Pull; Last-Log }
 
 $Tmp = Join-Path $env:RUNNER_TEMP 'pg'
