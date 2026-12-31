@@ -16,6 +16,8 @@ description: 팀 기획 저장소 planning(~/Project/planning) 전용 git 관리
 
 서비스 이름과 폴더, 오너는 `handbook/README.md`의 서비스 표에서 확인한다. 아래에서 `오너`는 그 표에 적힌 사람이다.
 
+윈도우라면 `orca`의 `path:` 뒤에는 `path:C:\Users\사용자\Project\planning`처럼 전체 경로를 쓴다. `python3`이 없다고 나오면 `py -3`이나 `python`으로 실행한다.
+
 ## 하지 않는 것
 
 - **머지와 main 직접 push.** 합치는 것은 서비스 오너가 한다. push할 때 브랜치 이름을 꼭 적는다.
@@ -26,7 +28,7 @@ description: 팀 기획 저장소 planning(~/Project/planning) 전용 git 관리
 ## 1. 최신본 받기
 
 ```bash
-cd ~/Project/planning
+cd "$HOME/Project/planning"
 git branch --show-current
 git status --porcelain --untracked-files=all
 git fetch origin main
@@ -40,8 +42,8 @@ main이고, 고치던 파일과 안 올린 커밋이 없을 때만 `git pull --f
 ## 2. 무엇이 바뀌었는지
 
 ```bash
-python3 ~/.claude/skills/planning-git/scripts/whats_new.py                     # 지난번 확인한 뒤로
-python3 ~/.claude/skills/planning-git/scripts/whats_new.py --since 2026-12-30  # 그날 0시부터
+python3 "$HOME/.claude/skills/planning-git/scripts/whats_new.py"                     # 지난번 확인한 뒤로
+python3 "$HOME/.claude/skills/planning-git/scripts/whats_new.py" --since 2026-12-30  # 그날 0시부터
 ```
 
 받아 둔 내용만 보여 준다. 원격에 더 새것이 있다고 나오면 1번부터 한다.
@@ -86,9 +88,8 @@ python3 ~/.claude/skills/planning-git/scripts/whats_new.py --since 2026-12-30  #
 브랜치 이름은 `이름/주제`로 한다. 예: `길동/상담홈-개편`. 이름은 성을 뺀다.
 
 ```bash
-git -C ~/Project/planning fetch origin main
-orca worktree create --repo path:$HOME/Project/planning --name <주제> \
-  --branch <이름/주제> --base-branch origin/main --no-parent --setup skip --json
+git -C "$HOME/Project/planning" fetch origin main
+orca worktree create --repo "path:$HOME/Project/planning" --name <주제> --branch <이름/주제> --base-branch origin/main --no-parent --setup skip --json
 ```
 
 결과의 `result.worktree.path`에서 작업한다. `orca`가 없으면 `git worktree add -b <이름/주제> ~/orca/workspaces/planning/<주제> origin/main`을 쓴다. 이미 이 주제의 작업 공간이나 열린 PR이 있으면 새로 만들지 않고 이어서 쓴다. 다른 사람의 열린 PR이 같은 파일을 고치고 있으면(`gh pr list --json number,title,author,files`) 겹칠 수 있다고 알린다. 다른 사람의 브랜치에는 push하지 않는다.
@@ -98,7 +99,7 @@ orca worktree create --repo path:$HOME/Project/planning --name <주제> \
 ### 3-5. 검사
 
 ```bash
-python3 ~/.claude/skills/planning-git/scripts/check_upload.py <작업 공간 경로>
+python3 "$HOME/.claude/skills/planning-git/scripts/check_upload.py" "<작업 공간 경로>"
 ```
 
 - `막음`: 해결 전에는 커밋하지 않는다. 비밀값이 한번 올라가면 지워도 기록에 남는다.
@@ -137,7 +138,7 @@ PR 본문은 `## 무엇을` / `## 왜` / `## 근거`(원본 링크) / `## 봐 �
 ## 4. 내가 올린 것 확인
 
 ```bash
-cd ~/Project/planning
+cd "$HOME/Project/planning"
 gh pr list --author @me --state all --limit 10 --json number,title,state,url,reviewDecision,mergeable,updatedAt,headRefName
 gh pr view <번호> --comments
 ```

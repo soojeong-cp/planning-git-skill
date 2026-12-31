@@ -7,6 +7,10 @@ import subprocess
 import sys
 import unicodedata
 
+# 윈도우 기본 글자 방식(cp949)에서는 한글·기호 출력이 깨지거나 멈춘다
+for _out in (sys.stdout, sys.stderr):
+    _out.reconfigure(encoding="utf-8", errors="replace")
+
 MB = 1024 * 1024
 SECRETS = [
     ("비밀키", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),

@@ -8,6 +8,10 @@ import subprocess
 import sys
 from collections import OrderedDict
 
+# 윈도우 기본 글자 방식(cp949)에서는 한글·기호 출력이 깨지거나 멈춘다
+for _out in (sys.stdout, sys.stderr):
+    _out.reconfigure(encoding="utf-8", errors="replace")
+
 NAMES = OrderedDict()  # 폴더 -> 서비스 이름. handbook/README.md 의 서비스 표에서 읽는다
 STATE = os.path.expanduser("~/.local/state/planning-git/last_seen")
 STATUS = {"A": "새 파일", "M": "수정", "D": "삭제", "R": "이동", "T": "형식 변경"}
